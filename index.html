@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Мой Бюджет — Финансовый трекер</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <h1>Мой Бюджет</h1>
+      <div class="header-actions">
+        <button type="button" id="export-btn" class="tool-btn" title="Скачать резервную копию">Экспорт</button>
+        <label class="tool-btn" title="Загрузить резервную копию">
+          Импорт
+          <input type="file" id="import-input" accept=".json" hidden>
+        </label>
+        <button type="button" id="clear-all" class="clear-btn" title="Очистить историю">Очистить</button>
+      </div>
+    </header>
+
+    <section class="balance-card" aria-label="Сводка баланса">
+      <span class="balance-label">Текущий баланс</span>
+      <div id="total-balance" class="balance-amount">0 ₽</div>
+
+      <div class="stats">
+        <div class="stat-box">
+          <span>Доходы</span>
+          <strong id="total-income">+0 ₽</strong>
+        </div>
+        <div class="stat-box">
+          <span>Расходы</span>
+          <strong id="total-expense">-0 ₽</strong>
+        </div>
+      </div>
+    </section>
+
+    <form id="transaction-form" class="form">
+      <div class="type-switch">
+        <label class="radio-label">
+          <input type="radio" name="type" value="expense" checked>
+          <span>Расход</span>
+        </label>
+        <label class="radio-label">
+          <input type="radio" name="type" value="income">
+          <span>Доход</span>
+        </label>
+      </div>
+
+      <input type="text" id="title" placeholder="На что потратили или откуда доход?" maxlength="60" required>
+
+      <div class="form-row">
+        <input type="number" id="amount" placeholder="Сумма (₽)" min="1" step="any" required>
+        <select id="category" aria-label="Категория операции">
+          <option value="Еда">Еда</option>
+          <option value="Транспорт">Транспорт</option>
+          <option value="Жильё и связь">Жильё и связь</option>
+          <option value="Развлечения">Развлечения</option>
+          <option value="Зарплата">Зарплата</option>
+          <option value="Другое">Другое</option>
+        </select>
+      </div>
+
+      <button type="submit" class="submit-btn">Добавить операцию</button>
+    </form>
+
+    <section class="history-header">
+      <h2>История операций</h2>
+      <select id="filter-type" aria-label="Фильтр операций">
+        <option value="all">Все операции</option>
+        <option value="expense">Только расходы</option>
+        <option value="income">Только доходы</option>
+      </select>
+    </section>
+
+    <ul id="transaction-list" class="list"></ul>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
